@@ -131,44 +131,6 @@ section { padding: 85px 10%; }
 .meme-author { color: #ff7777; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .meme-audio { display: block; width: 100%; max-width: 360px; margin-top: 12px; }
 
-
-/* CYTATY LORKA */
-.quote-heading {
-    margin: 42px 0 18px;
-    color: #ff7777;
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: 1px;
-}
-.quote-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #171521;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.quote-table th {
-    background: #351717;
-    color: #ff7777;
-    text-align: left;
-    padding: 18px;
-}
-.quote-table td {
-    padding: 20px 18px;
-    border-bottom: 1px solid #30283e;
-    vertical-align: middle;
-}
-.quote-table tr:last-child td { border-bottom: none; }
-.quote-table tbody tr:hover { background: #261818; }
-.quote-text { color: #f2efff; font-weight: 800; font-size: 16px; }
-.quote-text.quote-mega { font-size: clamp(30px, 5vw, 58px); color: #ff7777; letter-spacing: 1px; line-height: 1.1; }
-.quote-explanation { color: #aaa5b8; font-size: 13px; line-height: 1.7; }
-@media(max-width:700px) {
-    .quote-table th, .quote-table td { padding: 13px 10px; font-size: 12px; }
-    .quote-text.quote-mega { font-size: clamp(25px, 8vw, 42px); }
-    .quote-heading { font-size: 20px; }
-}
-
 /* PLATFORMY */
 .platforms {
     display: grid;
@@ -693,6 +655,19 @@ footer {
     overflow-y: auto;
     padding: 5px 3px 15px;
 }
+
+.terminal-name-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 14px;
+    row-gap: 2px;
+    width: max-content;
+    max-width: 100%;
+}
+.terminal-name-list .profile-id {
+    text-align: right;
+    min-width: 4ch;
+}
 .terminal-output.has-error-mark::before,
 .terminal-lock-error::before {
     content: '';
@@ -706,14 +681,14 @@ footer {
         linear-gradient(-45deg,transparent 44%,#ff3535 45%,#ff3535 55%,transparent 56%);
 }
 
-/* KARTA OSOBY — UKŁAD MAKSYMALNIE ZWARTY */
+/* KARTA OSOBY — DWA RÓWNE BLOKI DANYCH */
 .terminal-profile {
     display: grid;
-    grid-template-columns: clamp(82px, 11cqw, 112px) minmax(0, 1fr);
+    grid-template-columns: 124px minmax(0, 1fr);
     align-items: start;
-    gap: 7px;
-    width: 100%;
-    padding: 6px;
+    gap: 12px;
+    width: min(100%, 620px);
+    padding: 12px;
     border: 1px solid #287b43;
     background: rgba(5, 25, 12, .72);
     box-shadow: inset 0 0 18px rgba(0,255,85,.06);
@@ -739,41 +714,46 @@ footer {
 .terminal-profile-data {
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(76px, .8fr);
-    gap: 7px;
-    font-size: clamp(12px, 1.35cqw, 16px);
-    line-height: 1.12;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 22px;
+    row-gap: 8px;
+    align-items: start;
+    font-size: 22px;
+    line-height: 1.3;
     overflow-wrap: anywhere;
 }
 
 .terminal-profile-main,
 .terminal-profile-side {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 1px;
-    min-width: 0;
+    gap: 0;
 }
 
 .terminal-profile-label {
     color: #49ff83;
-    font-size: .82em;
-    line-height: 1.05;
-    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3px 0 2px;
 }
 
 .terminal-profile-value {
     color: #b6ffc9;
-    font-size: 1em;
-    line-height: 1.12;
-    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin: 0 0 9px;
     overflow-wrap: anywhere;
 }
 
 .terminal-profile-description {
+    grid-column: 1 / -1;
     color: #b6ffc9;
-    font-size: .92em;
-    line-height: 1.15;
+    font-size: 19px;
+    line-height: 1.4;
     margin: 0;
     overflow-wrap: anywhere;
 }
@@ -906,18 +886,28 @@ footer {
 
 @media(max-width:600px) {
     .terminal-profile {
-        grid-template-columns: 76px minmax(0, 1fr);
-        gap: 5px;
-        padding: 5px;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 8px;
+        padding: 8px;
     }
     .terminal-profile-data {
-        grid-template-columns: minmax(0, 1.35fr) minmax(68px, .8fr);
-        gap: 5px;
-        font-size: 12px;
-        line-height: 1.1;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 10px;
+        row-gap: 5px;
+        font-size: 18px;
+        line-height: 1.25;
     }
-    .terminal-profile-value { margin-bottom: 3px; }
-    .terminal-profile-description { line-height: 1.12; }
+    .terminal-profile-label {
+        font-size: 15px;
+    }
+    .terminal-profile-value {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+    .terminal-profile-description {
+        font-size: 16px;
+        line-height: 1.3;
+    }
 }
 
 @media(max-width:500px) {
@@ -1045,27 +1035,6 @@ footer {
                 <td class="meme-name">Wszystko wina Strexa</td>
                 <td class="meme-desc">Gdy dopiero zaczynałem być moderatorem na Kulcie Rudego Sokratesa zaczęła się pierwsza drama która jak później się okazało zaczęła się od jednego zdania które napisał Strexx (później się w ogóle nie odzywał, to ma być żart.) Mem ten jest coraz rzadziej wspominany.</td>
                 <td class="meme-author">Achtung2525 / _Strexx</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="quote-heading">CYTATY LORKA:</div>
-    <table class="quote-table">
-        <thead>
-            <tr><th>CYTAT</th><th>WYJAŚNIENIE</th></tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td class="quote-text quote-mega">KURWAAAAAAA</td>
-                <td class="quote-explanation">Nie trzeba było nic tłumaczyć, było potrzebne.</td>
-            </tr>
-            <tr>
-                <td class="quote-text">NGAHHHHHHHH</td>
-                <td class="quote-explanation">Powiedział to czytając jeden monolog w grze Undertale, nie brzmiało dobrze.</td>
-            </tr>
-            <tr>
-                <td class="quote-text">Neutrino, są to MIKROSKOPIJNE, <strong>MIKROSKOPIJNE</strong> CZĄSTECZKI, które mają wyjebane.</td>
-                <td class="quote-explanation">Na jednym z TikToków wyjaśniał co to NEUTRINO.</td>
             </tr>
         </tbody>
     </table>
@@ -1202,25 +1171,63 @@ const terminalCodeDigits = Array.from(terminal.querySelectorAll(".terminal-code-
 const terminalCommandInput = terminal.querySelector(".terminal-command-input");
 const terminalOutput = terminal.querySelector(".terminal-output");
 const terminalLockError = terminal.querySelector(".terminal-lock-error");
+let archivesAwaitingCode = false;
+let terminalAccessGrantedThisPage = false;
 const bootImage = terminal.querySelector(".terminal-boot-image");
 const loadingFill = terminal.querySelector(".terminal-loading-fill");
 
 /* BAZA PROFILI */
 const nameDatabase = {
-    "lorek_kk": {
-        image: "logolorekstrona.png",
-        firstName: "Sebastian",
-        lastName: "???????",
-        description: "Twitch Streamer który aktualnie ma ponad 1000 obserwujących.",
-        status: "ŻYJE",
-        job: "BEZROBOTNY"
-    },
-
     "achtung2525": {
         image: "achtungton.png",
         firstName: "Achtung",
         lastName: "Sawyer",
-        description: 'Tak zwany "numer 1 moderator 2026" (nazwał tak sam siebie).',
+        description: 'Tak zwany "numer 1 moderator 2026" (nazwał tak sam siebie). | ID: 0000',
+        status: "ŻYJE",
+        job: "BEZROBOTNY"
+    },
+
+    "lorek_kk": {
+        image: "logolorekstrona.png",
+        firstName: "Sebastian",
+        lastName: "???????",
+        description: "Twitch Streamer który aktualnie ma ponad 1000 obserwujących. | ID: 0001",
+        status: "ŻYJE",
+        job: "BEZROBOTNY"
+    },
+
+    "zeran": {
+        image: "zeran.png",
+        firstName: "Zeran",
+        lastName: "huj wie",
+        description: "gupi huj | ID: 0002",
+        status: "ŻYJE",
+        job: "ZAWÓD NA RODZINIE"
+    },
+
+    "spookymonthlover": {
+        image: "spookymonthlover.png",
+        firstName: "Spooky",
+        lastName: "MonthLover",
+        description: "PSYCHOFANKA serii animowanej Spooky Month autorstwa Sr Pelo",
+        status: "ŻYJE",
+        job: "BEZROBOTNA"
+    },
+
+    "grzyb_grzybica": {
+        image: "grzybica.png",
+        firstName: "grzyb",
+        lastName: "grzybica",
+        description: "Grzybica, po prostu kurwa grzybica czego oczekujesz? | ID: 0004",
+        status: "ŻYJE",
+        job: "BEZROBOTNY"
+    },
+
+    "zenek_21377": {
+        image: "zenon.png",
+        firstName: "Zenon",
+        lastName: "???????",
+        description: "Nie wiem co tu wpisać nie znam go jest nowy, fajny jest ma na imie Zenek | ID: 0005",
         status: "ŻYJE",
         job: "BEZROBOTNY"
     }
@@ -1252,9 +1259,6 @@ function showNameProfile(username) {
 
                     <div class="terminal-profile-label">NAZWISKO</div>
                     <div class="terminal-profile-value">${person.lastName}</div>
-
-                    <div class="terminal-profile-label">OPIS</div>
-                    <div class="terminal-profile-description">${person.description}</div>
                 </div>
 
                 <div class="terminal-profile-side">
@@ -1264,6 +1268,9 @@ function showNameProfile(username) {
                     <div class="terminal-profile-label">PRACA</div>
                     <div class="terminal-profile-value">${person.job}</div>
                 </div>
+
+                <div class="terminal-profile-label">OPIS</div>
+                <div class="terminal-profile-description">${person.description}</div>
             </div>
         </div>
     `;
@@ -1646,7 +1653,12 @@ function openTerminal() {
             if (!terminal.classList.contains("visible")) return;
 
             terminal.classList.remove("booting");
-            terminalCodeDigits[0].focus();
+
+            if (terminalAccessGrantedThisPage) {
+                startBootSequence();
+            } else {
+                terminalCodeDigits[0].focus();
+            }
         }, 1400));
 
     }, 30));
@@ -1730,6 +1742,13 @@ function closeTerminal() {
     clearBootSequenceTimers();
     stopSynchronizedLaugh();
 
+    const activeRecording = terminalOutput.querySelector("audio");
+    if (activeRecording) {
+        activeRecording.pause();
+        activeRecording.currentTime = 0;
+    }
+    archivesAwaitingCode = false;
+
     if (scanTimer) {
         clearTimeout(scanTimer);
         scanTimer = null;
@@ -1793,6 +1812,7 @@ terminalCodeDigits.forEach((digit, index) => {
             const enteredCode = terminalCodeDigits.map(input => input.value).join("");
 
             if (enteredCode === "2525") {
+                terminalAccessGrantedThisPage = true;
                 terminalCodeDigits.forEach(input => input.blur());
                 terminalLockError.classList.remove("visible");
                 startBootSequence();
@@ -1840,6 +1860,25 @@ terminalCommandInput.addEventListener("keydown", function(event) {
 
     terminalCommandInput.value = "";
 
+    if (archivesAwaitingCode) {
+        archivesAwaitingCode = false;
+        if (rawCommand === "2784") {
+            terminalOutput.classList.remove("has-error-mark");
+            terminalOutput.textContent =
+                "ACHTUNG ARCHIVES — ACCESS GRANTED\n\n" +
+                "ARCHIVE ENTRY 0470\n" +
+                "TITLE: ACHTUNGTON\n" +
+                "TYPE: SYSTEM LOG\n" +
+                "DATE: UNKNOWN\n" +
+                "STATUS: PARTIALLY RECOVERED\n\n" +
+                "NIE UDAŁO SIĘ PRZYWRÓCIĆ WPISU\n\n" +
+                "Źródło pliku: UNKNOWN";
+        } else {
+            terminalError("BŁĘDNY KOD. DOSTĘP DO ARCHIVES ODRZUCONY.");
+        }
+        return;
+    }
+
     if (scanTimer) {
         clearTimeout(scanTimer);
         scanTimer = null;
@@ -1860,21 +1899,62 @@ terminalCommandInput.addEventListener("keydown", function(event) {
         return;
     }
 
+    if (command === "check_name_list") {
+        terminalOutput.classList.remove("has-error-mark");
+        terminalOutput.textContent =
+            "DOSTĘPNE PROFILE — CHECK_NAME:\n\n" +
+            "achtung2525 / 0000\n" +
+            "lorek_kk / 0001\n" +
+            "zeran / 0002\n" +
+            "SpookyMonthLover / 0003\n" +
+            "grzyb_grzybica / 0004\n" +
+            "zenek_21377 / 0005";
+        return;
+    }
+
+    if (command === "open_number_list") {
+        terminalOutput.classList.remove("has-error-mark");
+        terminalOutput.textContent =
+            "AVAILABLE NUMBERS:\\n\\n" +
+            "2137";
+        return;
+    }
+
+    if (command === "archives") {
+        archivesAwaitingCode = true;
+        terminalOutput.classList.remove("has-error-mark");
+        terminalOutput.textContent = "ACHTUNG ARCHIVES — DATABASE LOCKED.\nENTER ACCESS CODE:";
+        return;
+    }
+
+    if (command.startsWith("open ")) {
+        const number = rawCommand.substring(5).trim();
+        if (number === "2137") {
+            terminalOutput.textContent = "OPENING NUMBER 2137...";
+            window.location.href = "https://youtube.com/shorts/BIUsRVhfPR4?si=643s8v89xKq_DSpu";
+        } else {
+            terminalError("UNKNOWN NUMBER: " + (number || "[EMPTY]") + ".");
+        }
+        return;
+    }
+
     switch (command) {
         case "help":
             terminalOutput.innerHTML = "";
             terminalOutput.textContent =
                 "DOSTĘPNE KOMENDY:\n" +
-                "HELP   - LISTA KOMEND\n" +
-                "CLEAR  - WYCZYŚĆ EKRAN\n" +
+                "HELP - LISTA KOMEND\n" +
+                "CLEAR - WYCZYŚĆ EKRAN\n" +
                 "STATUS - STATUS SYSTEMU\n" +
-                "SCAN   - SKANOWANIE SYSTEMU\n" +
-                "DATE   - DATA I GODZINA\n" +
+                "SCAN - SPRAWDŹ POZIOM KAWY\n" +
+                "DATE - DATA I GODZINA\n" +
                 "CHECK_NAME USERNAME - SPRAWDŹ OSOBĘ\n" +
-                "EXIT   - ZAMKNIJ TERMINAL\n\n" +
-                "PRZYKŁADY:\n" +
-                "CHECK_NAME LOREK_KK\n" +
-                "CHECK_NAME ACHTUNG2525";
+                "CHECK_NAME_LIST - LISTA DOSTĘPNYCH PROFILI\n" +
+                "OPEN_NUMBER_LIST - LISTA DOSTĘPNYCH NUMERÓW\n" +
+                "OPEN \"NUMBER\" - OTWÓRZ DANE NUMERU\n" +
+                "ARCHIVES - OTWÓRZ ARCHIWUM\n" +
+                "REBOOT - URUCHOM SYSTEM PONOWNIE\n" +
+                "EXIT - ZAMKNIJ TERMINAL";
             break;
 
         case "clear":
@@ -1888,28 +1968,40 @@ terminalCommandInput.addEventListener("keydown", function(event) {
                 "ACHTUNG.EXE STATUS: ONLINE\n" +
                 "CONNECTION: ESTABLISHED\n" +
                 "SECURITY: ACTIVE\n" +
-                "SYSTEM: OPERATIONAL";
+                "SYSTEM: OPERATIONAL\n\n" +
+                "SIGNAL TRACE: 27\n" +
+                "ARCHIVE KEY FRAGMENT: 84";
             break;
 
         case "scan":
             terminalOutput.innerHTML = "";
             terminalOutput.textContent =
-                "INITIALIZING SYSTEM SCAN...\n" +
-                "CHECKING LOCAL MODULES...\n" +
-                "SCANNING DATA...";
+                "INITIALIZING COFFEE SCAN...\n" +
+                "CHECKING CAFFEINE LEVEL...\n" +
+                "ANALYZING ACHTUNG...";
             playGlitchNoise(.18, .035);
 
             scanTimer = setTimeout(() => {
                 if (!terminal.classList.contains("unlocked")) return;
 
                 terminalOutput.textContent =
-                    "SCAN COMPLETE.\n" +
-                    "MODULES CHECKED: 24\n" +
-                    "WARNINGS: 0\n" +
-                    "UNKNOWN DATA: 1\n" +
-                    "RESULT: SYSTEM OPERATIONAL";
-                playTone(420, .12, "square", .035, 850, 0);
+                    "COFFEE SCAN COMPLETE.\n" +
+                    "COFFEE STATUS: LOW\n" +
+                    "WARNING: CAFFEINE LEVEL BELOW OPTIMAL\n" +
+                    "COFFEE REFILL NEEDED.\n" +
+                    "SYSTEM RECOMMENDATION: REFILL COFFEE SUPPLY.";
+                playTone(180, .28, "sawtooth", .045, 65, 0);
             }, 1800);
+            break;
+
+        case "reboot":
+            terminalOutput.innerHTML = "";
+            terminalOutput.textContent = "REBOOTING ACHTUNG.EXE...\nPLEASE WAIT...";
+            playShutdownSound();
+            scanTimer = setTimeout(() => {
+                if (!terminal.classList.contains("visible")) return;
+                startBootSequence();
+            }, 550);
             break;
 
         case "date":
