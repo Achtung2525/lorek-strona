@@ -1,229 +1,4 @@
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LOREKPEDIA | Oficjalna strona</title>
-<link rel="icon" type="image/png" href="logolorekstrona.png">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-    background: #0c0b12;
-    color: #f5f2ff;
-    font-family: 'Montserrat', sans-serif;
-}
-
-/* NAWIGACJA */
-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 22px 9%;
-    background: #111019;
-    border-bottom: 1px solid #392020;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-.logo { font-size: 25px; font-weight: 900; color: #ff3333; letter-spacing: 3px; }
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 13px;
-    transition: .2s;
-}
-nav a:hover { color: #ff6666; }
-
-/* STRONA GŁÓWNA */
-.hero {
-    min-height: 570px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 60px 20px;
-    background:
-        radial-gradient(ellipse at 50% 30%, #701818 0%, transparent 65%),
-        linear-gradient(180deg, #211010, #0c0b12);
-}
-.hero h1 {
-    font-size: clamp(65px, 13vw, 130px);
-    font-weight: 900;
-    letter-spacing: 8px;
-    text-shadow: 0 0 35px #ff333399;
-}
-.hero p { color: #d9b9b9; font-size: 17px; margin: 15px 0 30px; }
-.buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
-.btn {
-    display: inline-block;
-    padding: 14px 28px;
-    border-radius: 8px;
-    text-decoration: none;
-    color: white;
-    font-weight: 700;
-    transition: .2s;
-}
-.twitch { background: #c62828; }
-.tiktok { background: #25232c; border: 1px solid #55505f; }
-.discord-btn { background: #e32636; }
-.btn:hover { transform: translateY(-4px); filter: brightness(1.2); }
-
-/* SEKCJE */
-section { padding: 85px 10%; }
-.section-title { font-size: 32px; font-weight: 900; margin-bottom: 30px; }
-
-/* O LORKU */
-.about {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 35px;
-    align-items: center;
-}
-.about-text { color: #aaa5b8; line-height: 1.9; }
-.about-box {
-    background: #171521;
-    padding: 35px;
-    border-radius: 15px;
-    border: 1px solid #392020;
-}
-.about-box h3 { color: #ff4444; margin-bottom: 20px; }
-.about-box p { margin: 12px 0; }
-
-/* GRY */
-.games { background: #111019; }
-.games-intro { color: #aaa5b8; margin-bottom: 25px; line-height: 1.7; }
-.game-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #171521;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.game-table th { background: #351717; color: #ff7777; text-align: left; padding: 18px; }
-.game-table td { padding: 20px 18px; border-bottom: 1px solid #30283e; }
-.game-table tr:last-child td { border-bottom: none; }
-.game-table tr:hover { background: #261818; }
-.game-name { font-weight: 700; }
-.game-desc { color: #aaa5b8; font-size: 13px; }
-
-/* HALA MEMÓW */
-.memes { background: #0c0b12; }
-.meme-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #171521;
-    border-radius: 12px;
-    overflow: hidden;
-}
-.meme-table th { background: #351717; color: #ff7777; text-align: left; padding: 18px; }
-.meme-table td { padding: 20px 18px; border-bottom: 1px solid #30283e; vertical-align: top; }
-.meme-table tr:last-child td { border-bottom: none; }
-.meme-table tbody tr:hover { background: #261818; }
-.meme-name { font-weight: 700; white-space: nowrap; }
-.meme-desc { color: #aaa5b8; font-size: 13px; line-height: 1.7; }
-.meme-author { color: #ff7777; font-size: 13px; font-weight: 700; white-space: nowrap; }
-.meme-audio { display: block; width: 100%; max-width: 360px; margin-top: 12px; }
-
-/* PLATFORMY */
-.platforms {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-.platform {
-    background: #171521;
-    border: 1px solid #392020;
-    padding: 30px;
-    border-radius: 12px;
-}
-.platform h3 { margin-bottom: 12px; color: #ff6666; }
-.platform p { color: #aaa5b8; font-size: 14px; line-height: 1.7; }
-
-/* STATUS STREAMU */
-.stream-section { text-align: center; background: #111019; }
-.stream-status {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    margin: 0 auto 25px;
-    padding: 12px 20px;
-    border-radius: 30px;
-    background: #171521;
-    border: 1px solid #392020;
-    color: #aaa5b8;
-    font-size: 14px;
-    font-weight: 700;
-}
-.stream-status-dot { width: 11px; height: 11px; border-radius: 50%; background: #888; flex-shrink: 0; }
-.stream-status.live { color: #ff7777; border-color: #8b2222; }
-.stream-status.live .stream-status-dot { background: #ff3333; box-shadow: 0 0 10px #ff3333; }
-.stream-status.offline .stream-status-dot { background: #888; }
-.stream-player {
-    width: 100%;
-    max-width: 800px;
-    aspect-ratio: 16 / 9;
-    margin: 0 auto 25px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #000;
-    border: 1px solid #392020;
-}
-#twitch-player { width: 100%; height: 100%; }
-.stream-button { margin-bottom: 15px; }
-.stream-note { color: #777181; font-size: 12px; line-height: 1.7; margin-top: 5px; }
-
-/* DISCORD */
-.discord {
-    text-align: center;
-    background: linear-gradient(120deg, #3b1111, #171010);
-    border-top: 1px solid #702020;
-    border-bottom: 1px solid #702020;
-}
-.discord h2 {
-    font-size: clamp(30px, 6vw, 48px);
-    font-weight: 900;
-    color: #ff3333;
-    text-shadow: 0 0 25px #ff333355;
-}
-.discord p { color: #d0baba; margin: 20px 0 30px; line-height: 1.8; }
-.discord-btn { background: #e32636; box-shadow: 0 0 20px #e3263633; }
-
-/* AUTOR STRONY */
-.credits {
-    background: #09080d;
-    text-align: center;
-    padding: 70px 20px;
-    border-top: 1px solid #392020;
-}
-.credits h2 { font-size: 27px; font-weight: 900; color: #ff3333; letter-spacing: 3px; margin-bottom: 15px; }
-.creator { color: #ff3333; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
-.credit-arrow { font-size: 65px; color: #ff3333; margin: 10px 0; animation: bounce 1.5s infinite; }
-.credit-image {
-    display: block;
-    width: 220px;
-    height: 220px;
-    object-fit: contain;
-    margin: 0 auto;
-    transition: .3s;
-}
-.credit-image:hover { transform: scale(1.06); }
-.credit-image.switching { animation: imageSwap .55s ease; }
-
-/* CIEMNOZIELONY FILTR WYŁĄCZNIE DLA OBRAZKÓW ANIMACJI STARTOWEJ */
-.terminal-boot-image[src*="achtungton_pixel_laughF1"],
-.terminal-boot-image[src*="achtungton_pixel_laughF2"],
-.terminal-boot-image[src*="achtungton_pixel_error2"],
-.terminal-boot-image[src*="achtungton_pixel_shadow"] {
-    filter:
-        grayscale(1)
         sepia(1)
         saturate(5)
         hue-rotate(75deg)
@@ -655,19 +430,6 @@ footer {
     overflow-y: auto;
     padding: 5px 3px 15px;
 }
-
-.terminal-name-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 14px;
-    row-gap: 2px;
-    width: max-content;
-    max-width: 100%;
-}
-.terminal-name-list .profile-id {
-    text-align: right;
-    min-width: 4ch;
-}
 .terminal-output.has-error-mark::before,
 .terminal-lock-error::before {
     content: '';
@@ -681,14 +443,14 @@ footer {
         linear-gradient(-45deg,transparent 44%,#ff3535 45%,#ff3535 55%,transparent 56%);
 }
 
-/* KARTA OSOBY — DWA RÓWNE BLOKI DANYCH */
+/* KARTA OSOBY — UKŁAD MAKSYMALNIE ZWARTY */
 .terminal-profile {
     display: grid;
-    grid-template-columns: 124px minmax(0, 1fr);
+    grid-template-columns: clamp(82px, 11cqw, 112px) minmax(0, 1fr);
     align-items: start;
-    gap: 12px;
-    width: min(100%, 620px);
-    padding: 12px;
+    gap: 7px;
+    width: 100%;
+    padding: 6px;
     border: 1px solid #287b43;
     background: rgba(5, 25, 12, .72);
     box-shadow: inset 0 0 18px rgba(0,255,85,.06);
@@ -714,46 +476,41 @@ footer {
 .terminal-profile-data {
     min-width: 0;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 22px;
-    row-gap: 8px;
-    align-items: start;
-    font-size: 22px;
-    line-height: 1.3;
+    grid-template-columns: minmax(0, 1.5fr) minmax(76px, .8fr);
+    gap: 7px;
+    font-size: clamp(12px, 1.35cqw, 16px);
+    line-height: 1.12;
     overflow-wrap: anywhere;
 }
 
 .terminal-profile-main,
 .terminal-profile-side {
-    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0;
+    gap: 1px;
+    min-width: 0;
 }
 
 .terminal-profile-label {
     color: #49ff83;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 1.25;
-    margin: 3px 0 2px;
+    font-size: .82em;
+    line-height: 1.05;
+    margin: 0;
 }
 
 .terminal-profile-value {
     color: #b6ffc9;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0 0 9px;
+    font-size: 1em;
+    line-height: 1.12;
+    margin: 0 0 4px;
     overflow-wrap: anywhere;
 }
 
 .terminal-profile-description {
-    grid-column: 1 / -1;
     color: #b6ffc9;
-    font-size: 19px;
-    line-height: 1.4;
+    font-size: .92em;
+    line-height: 1.15;
     margin: 0;
     overflow-wrap: anywhere;
 }
@@ -886,28 +643,18 @@ footer {
 
 @media(max-width:600px) {
     .terminal-profile {
-        grid-template-columns: 88px minmax(0, 1fr);
-        gap: 8px;
-        padding: 8px;
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 5px;
+        padding: 5px;
     }
     .terminal-profile-data {
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        column-gap: 10px;
-        row-gap: 5px;
-        font-size: 18px;
-        line-height: 1.25;
+        grid-template-columns: minmax(0, 1.35fr) minmax(68px, .8fr);
+        gap: 5px;
+        font-size: 12px;
+        line-height: 1.1;
     }
-    .terminal-profile-label {
-        font-size: 15px;
-    }
-    .terminal-profile-value {
-        font-size: 18px;
-        margin-bottom: 6px;
-    }
-    .terminal-profile-description {
-        font-size: 16px;
-        line-height: 1.3;
-    }
+    .terminal-profile-value { margin-bottom: 3px; }
+    .terminal-profile-description { line-height: 1.12; }
 }
 
 @media(max-width:500px) {
@@ -1035,6 +782,27 @@ footer {
                 <td class="meme-name">Wszystko wina Strexa</td>
                 <td class="meme-desc">Gdy dopiero zaczynałem być moderatorem na Kulcie Rudego Sokratesa zaczęła się pierwsza drama która jak później się okazało zaczęła się od jednego zdania które napisał Strexx (później się w ogóle nie odzywał, to ma być żart.) Mem ten jest coraz rzadziej wspominany.</td>
                 <td class="meme-author">Achtung2525 / _Strexx</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="quote-heading">CYTATY LORKA:</div>
+    <table class="quote-table">
+        <thead>
+            <tr><th>CYTAT</th><th>WYJAŚNIENIE</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="quote-text quote-mega">KURWAAAAAAA</td>
+                <td class="quote-explanation">Nie trzeba było nic tłumaczyć, było potrzebne.</td>
+            </tr>
+            <tr>
+                <td class="quote-text">NGAHHHHHHHH</td>
+                <td class="quote-explanation">Powiedział to czytając jeden monolog w grze Undertale, nie brzmiało dobrze.</td>
+            </tr>
+            <tr>
+                <td class="quote-text">Neutrino, są to MIKROSKOPIJNE, <strong>MIKROSKOPIJNE</strong> CZĄSTECZKI, które mają wyjebane.</td>
+                <td class="quote-explanation">Na jednym z TikToków wyjaśniał co to NEUTRINO.</td>
             </tr>
         </tbody>
     </table>
@@ -1171,62 +939,25 @@ const terminalCodeDigits = Array.from(terminal.querySelectorAll(".terminal-code-
 const terminalCommandInput = terminal.querySelector(".terminal-command-input");
 const terminalOutput = terminal.querySelector(".terminal-output");
 const terminalLockError = terminal.querySelector(".terminal-lock-error");
-let archivesAwaitingCode = false;
 const bootImage = terminal.querySelector(".terminal-boot-image");
 const loadingFill = terminal.querySelector(".terminal-loading-fill");
 
 /* BAZA PROFILI */
 const nameDatabase = {
-    "achtung2525": {
-        image: "achtungton.png",
-        firstName: "Achtung",
-        lastName: "Sawyer",
-        description: 'Tak zwany "numer 1 moderator 2026" (nazwał tak sam siebie). | ID: 0000',
-        status: "ŻYJE",
-        job: "BEZROBOTNY"
-    },
-
     "lorek_kk": {
         image: "logolorekstrona.png",
         firstName: "Sebastian",
         lastName: "???????",
-        description: "Twitch Streamer który aktualnie ma ponad 1000 obserwujących. | ID: 0001",
+        description: "Twitch Streamer który aktualnie ma ponad 1000 obserwujących.",
         status: "ŻYJE",
         job: "BEZROBOTNY"
     },
 
-    "zeran": {
-        image: "zeran.png",
-        firstName: "Zeran",
-        lastName: "huj wie",
-        description: "gupi huj | ID: 0002",
-        status: "ŻYJE",
-        job: "ZAWÓD NA RODZINIE"
-    },
-
-    "spookymmonthlover": {
-        image: "spookymonthlover.png",
-        firstName: "Spooky",
-        lastName: "MonthLover",
-        description: "PSYCHOFANKA serii animowanej Spooky Month autorstwa Sr Pelo | ID: 0003",
-        status: "ŻYJE",
-        job: "BEZROBOTNA"
-    },
-
-    "grzyb_grzybica": {
-        image: "grzybica.png",
-        firstName: "grzyb",
-        lastName: "grzybica",
-        description: "Grzybica, po prostu kurwa grzybica czego oczekujesz? | ID: 0004",
-        status: "ŻYJE",
-        job: "BEZROBOTNY"
-    },
-
-    "zenek_21377": {
-        image: "zenon.png",
-        firstName: "Zenon",
-        lastName: "???????",
-        description: "Nie wiem co tu wpisać nie znam go jest nowy, fajny jest ma na imie Zenek | ID: 0005",
+    "achtung2525": {
+        image: "achtungton.png",
+        firstName: "Achtung",
+        lastName: "Sawyer",
+        description: 'Tak zwany "numer 1 moderator 2026" (nazwał tak sam siebie).',
         status: "ŻYJE",
         job: "BEZROBOTNY"
     }
@@ -1258,6 +989,9 @@ function showNameProfile(username) {
 
                     <div class="terminal-profile-label">NAZWISKO</div>
                     <div class="terminal-profile-value">${person.lastName}</div>
+
+                    <div class="terminal-profile-label">OPIS</div>
+                    <div class="terminal-profile-description">${person.description}</div>
                 </div>
 
                 <div class="terminal-profile-side">
@@ -1267,9 +1001,6 @@ function showNameProfile(username) {
                     <div class="terminal-profile-label">PRACA</div>
                     <div class="terminal-profile-value">${person.job}</div>
                 </div>
-
-                <div class="terminal-profile-label">OPIS</div>
-                <div class="terminal-profile-description">${person.description}</div>
             </div>
         </div>
     `;
@@ -1736,13 +1467,6 @@ function closeTerminal() {
     clearBootSequenceTimers();
     stopSynchronizedLaugh();
 
-    const activeRecording = terminalOutput.querySelector("audio");
-    if (activeRecording) {
-        activeRecording.pause();
-        activeRecording.currentTime = 0;
-    }
-    archivesAwaitingCode = false;
-
     if (scanTimer) {
         clearTimeout(scanTimer);
         scanTimer = null;
@@ -1853,25 +1577,6 @@ terminalCommandInput.addEventListener("keydown", function(event) {
 
     terminalCommandInput.value = "";
 
-    if (archivesAwaitingCode) {
-        archivesAwaitingCode = false;
-        if (rawCommand === "2784") {
-            terminalOutput.classList.remove("has-error-mark");
-            terminalOutput.textContent =
-                "ACHTUNG ARCHIVES — ACCESS GRANTED\n\n" +
-                "ARCHIVE ENTRY 0470\n" +
-                "TITLE: ACHTUNGTON\n" +
-                "TYPE: SYSTEM LOG\n" +
-                "DATE: UNKNOWN\n" +
-                "STATUS: PARTIALLY RECOVERED\n\n" +
-                "NIE UDAŁO SIĘ PRZYWRÓCIĆ WPISU\n\n" +
-                "Źródło pliku: UNKNOWN";
-        } else {
-            terminalError("BŁĘDNY KOD. DOSTĘP DO ARCHIVES ODRZUCONY.");
-        }
-        return;
-    }
-
     if (scanTimer) {
         clearTimeout(scanTimer);
         scanTimer = null;
@@ -1892,62 +1597,21 @@ terminalCommandInput.addEventListener("keydown", function(event) {
         return;
     }
 
-    if (command === "check_name_list") {
-        terminalOutput.classList.remove("has-error-mark");
-        terminalOutput.textContent =
-            "DOSTĘPNE PROFILE — CHECK_NAME:\n\n" +
-            "achtung2525 / 0000\n" +
-            "lorek_kk / 0001\n" +
-            "zeran / 0002\n" +
-            "SpookyMonthLover / 0003\n" +
-            "grzyb_grzybica / 0004\n" +
-            "zenek_21377 / 0005";
-        return;
-    }
-
-    if (command === "open_number_list") {
-        terminalOutput.classList.remove("has-error-mark");
-        terminalOutput.textContent =
-            "AVAILABLE NUMBERS:\\n\\n" +
-            "2137";
-        return;
-    }
-
-    if (command === "archives") {
-        archivesAwaitingCode = true;
-        terminalOutput.classList.remove("has-error-mark");
-        terminalOutput.textContent = "ACHTUNG ARCHIVES — DATABASE LOCKED.\nENTER ACCESS CODE:";
-        return;
-    }
-
-    if (command.startsWith("open ")) {
-        const number = rawCommand.substring(5).trim();
-        if (number === "2137") {
-            terminalOutput.textContent = "OPENING NUMBER 2137...";
-            window.location.href = "https://youtube.com/shorts/BIUsRVhfPR4?si=643s8v89xKq_DSpu";
-        } else {
-            terminalError("UNKNOWN NUMBER: " + (number || "[EMPTY]") + ".");
-        }
-        return;
-    }
-
     switch (command) {
         case "help":
             terminalOutput.innerHTML = "";
             terminalOutput.textContent =
                 "DOSTĘPNE KOMENDY:\n" +
-                "HELP - LISTA KOMEND\n" +
-                "CLEAR - WYCZYŚĆ EKRAN\n" +
+                "HELP   - LISTA KOMEND\n" +
+                "CLEAR  - WYCZYŚĆ EKRAN\n" +
                 "STATUS - STATUS SYSTEMU\n" +
-                "SCAN - SPRAWDŹ POZIOM KAWY\n" +
-                "DATE - DATA I GODZINA\n" +
+                "SCAN   - SKANOWANIE SYSTEMU\n" +
+                "DATE   - DATA I GODZINA\n" +
                 "CHECK_NAME USERNAME - SPRAWDŹ OSOBĘ\n" +
-                "CHECK_NAME_LIST - LISTA DOSTĘPNYCH PROFILI\n" +
-                "OPEN_NUMBER_LIST - LISTA DOSTĘPNYCH NUMERÓW\n" +
-                "OPEN \"NUMBER\" - OTWÓRZ DANE NUMERU\n" +
-                "ARCHIVES - OTWÓRZ ARCHIWUM\n" +
-                "REBOOT - URUCHOM SYSTEM PONOWNIE\n" +
-                "EXIT - ZAMKNIJ TERMINAL";
+                "EXIT   - ZAMKNIJ TERMINAL\n\n" +
+                "PRZYKŁADY:\n" +
+                "CHECK_NAME LOREK_KK\n" +
+                "CHECK_NAME ACHTUNG2525";
             break;
 
         case "clear":
@@ -1961,40 +1625,28 @@ terminalCommandInput.addEventListener("keydown", function(event) {
                 "ACHTUNG.EXE STATUS: ONLINE\n" +
                 "CONNECTION: ESTABLISHED\n" +
                 "SECURITY: ACTIVE\n" +
-                "SYSTEM: OPERATIONAL\n\n" +
-                "SIGNAL TRACE: 27\n" +
-                "ARCHIVE KEY FRAGMENT: 84";
+                "SYSTEM: OPERATIONAL";
             break;
 
         case "scan":
             terminalOutput.innerHTML = "";
             terminalOutput.textContent =
-                "INITIALIZING COFFEE SCAN...\n" +
-                "CHECKING CAFFEINE LEVEL...\n" +
-                "ANALYZING ACHTUNG...";
+                "INITIALIZING SYSTEM SCAN...\n" +
+                "CHECKING LOCAL MODULES...\n" +
+                "SCANNING DATA...";
             playGlitchNoise(.18, .035);
 
             scanTimer = setTimeout(() => {
                 if (!terminal.classList.contains("unlocked")) return;
 
                 terminalOutput.textContent =
-                    "COFFEE SCAN COMPLETE.\n" +
-                    "COFFEE STATUS: LOW\n" +
-                    "WARNING: CAFFEINE LEVEL BELOW OPTIMAL\n" +
-                    "COFFEE REFILL NEEDED.\n" +
-                    "SYSTEM RECOMMENDATION: REFILL COFFEE SUPPLY.";
-                playTone(180, .28, "sawtooth", .045, 65, 0);
+                    "SCAN COMPLETE.\n" +
+                    "MODULES CHECKED: 24\n" +
+                    "WARNINGS: 0\n" +
+                    "UNKNOWN DATA: 1\n" +
+                    "RESULT: SYSTEM OPERATIONAL";
+                playTone(420, .12, "square", .035, 850, 0);
             }, 1800);
-            break;
-
-        case "reboot":
-            terminalOutput.innerHTML = "";
-            terminalOutput.textContent = "REBOOTING ACHTUNG.EXE...\nPLEASE WAIT...";
-            playShutdownSound();
-            scanTimer = setTimeout(() => {
-                if (!terminal.classList.contains("visible")) return;
-                startBootSequence();
-            }, 550);
             break;
 
         case "date":
