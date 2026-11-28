@@ -131,6 +131,34 @@ section { padding: 85px 10%; }
 .meme-author { color: #ff7777; font-size: 13px; font-weight: 700; white-space: nowrap; }
 .meme-audio { display: block; width: 100%; max-width: 360px; margin-top: 12px; }
 
+/* CYTATY LORKA */
+.quotes { background: #111019; }
+.quotes .section-title { color: #ffffff; }
+.quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171521;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.quote-table th {
+    background: #351717;
+    color: #ff7777;
+    text-align: left;
+    padding: 18px;
+}
+.quote-table td {
+    padding: 20px 18px;
+    border-bottom: 1px solid #30283e;
+    vertical-align: top;
+}
+.quote-table tr:last-child td { border-bottom: none; }
+.quote-table tbody tr:hover { background: #261818; }
+.quote-text { font-weight: 700; }
+.quote-text-large { font-size: 25px; letter-spacing: 1px; }
+.quote-explanation { color: #aaa5b8; font-size: 13px; line-height: 1.7; }
+
+
 /* PLATFORMY */
 .platforms {
     display: grid;
@@ -875,6 +903,8 @@ footer {
 
 @media(max-width:700px) {
     .meme-table th, .meme-table td { padding: 13px 10px; font-size: 12px; }
+    .quote-table th, .quote-table td { padding: 13px 10px; font-size: 12px; }
+    .quote-text-large { font-size: 18px; }
     .meme-name, .meme-author { white-space: normal; }
     .meme-audio { max-width: 100%; }
     nav { padding: 18px 5%; }
@@ -1035,6 +1065,29 @@ footer {
                 <td class="meme-name">Wszystko wina Strexa</td>
                 <td class="meme-desc">Gdy dopiero zaczynałem być moderatorem na Kulcie Rudego Sokratesa zaczęła się pierwsza drama która jak później się okazało zaczęła się od jednego zdania które napisał Strexx (później się w ogóle nie odzywał, to ma być żart.) Mem ten jest coraz rzadziej wspominany.</td>
                 <td class="meme-author">Achtung2525 / _Strexx</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section class="quotes" id="quotes">
+    <div class="section-title">CYTATY LORKA:</div>
+    <table class="quote-table">
+        <thead>
+            <tr><th>CYTAT</th><th>WYJAŚNIENIE</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="quote-text quote-text-large">KURWAAAAAAA</td>
+                <td class="quote-explanation">Nie trzeba było nic tłumaczyć, było potrzebne.</td>
+            </tr>
+            <tr>
+                <td class="quote-text">NGAHHHHHHHH</td>
+                <td class="quote-explanation">Powiedział to czytając jeden monolog w grze Undertale, nie brzmiało dobrze.</td>
+            </tr>
+            <tr>
+                <td class="quote-text">Neutrino, są to MIKROSKOPIJNE, <strong>MIKROSKOPIJNE</strong> CZĄSTECZKI, które mają wyjebane.</td>
+                <td class="quote-explanation">Na jednym z TikToków wyjaśniał co to NEUTRINO.</td>
             </tr>
         </tbody>
     </table>
