@@ -1,4 +1,267 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOREKPEDIA | Oficjalna strona</title>
+<link rel="icon" type="image/png" href="logolorekstrona.png">
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    background: #0c0b12;
+    color: #f5f2ff;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* NAWIGACJA */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 9%;
+    background: #111019;
+    border-bottom: 1px solid #392020;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo { font-size: 25px; font-weight: 900; color: #ff3333; letter-spacing: 3px; }
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 13px;
+    transition: .2s;
+}
+nav a:hover { color: #ff6666; }
+
+/* STRONA GŁÓWNA */
+.hero {
+    min-height: 570px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background:
+        radial-gradient(ellipse at 50% 30%, #701818 0%, transparent 65%),
+        linear-gradient(180deg, #211010, #0c0b12);
+}
+.hero h1 {
+    font-size: clamp(65px, 13vw, 130px);
+    font-weight: 900;
+    letter-spacing: 8px;
+    text-shadow: 0 0 35px #ff333399;
+}
+.hero p { color: #d9b9b9; font-size: 17px; margin: 15px 0 30px; }
+.buttons { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    transition: .2s;
+}
+.twitch { background: #c62828; }
+.tiktok { background: #25232c; border: 1px solid #55505f; }
+.discord-btn { background: #e32636; }
+.btn:hover { transform: translateY(-4px); filter: brightness(1.2); }
+
+/* SEKCJE */
+section { padding: 85px 10%; }
+.section-title { font-size: 32px; font-weight: 900; margin-bottom: 30px; }
+
+/* O LORKU */
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+.about-text { color: #aaa5b8; line-height: 1.9; }
+.about-box {
+    background: #171521;
+    padding: 35px;
+    border-radius: 15px;
+    border: 1px solid #392020;
+}
+.about-box h3 { color: #ff4444; margin-bottom: 20px; }
+.about-box p { margin: 12px 0; }
+
+/* GRY */
+.games { background: #111019; }
+.games-intro { color: #aaa5b8; margin-bottom: 25px; line-height: 1.7; }
+.game-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171521;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.game-table th { background: #351717; color: #ff7777; text-align: left; padding: 18px; }
+.game-table td { padding: 20px 18px; border-bottom: 1px solid #30283e; }
+.game-table tr:last-child td { border-bottom: none; }
+.game-table tr:hover { background: #261818; }
+.game-name { font-weight: 700; }
+.game-desc { color: #aaa5b8; font-size: 13px; }
+
+/* HALA MEMÓW */
+.memes { background: #0c0b12; }
+.meme-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171521;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.meme-table th { background: #351717; color: #ff7777; text-align: left; padding: 18px; }
+.meme-table td { padding: 20px 18px; border-bottom: 1px solid #30283e; vertical-align: top; }
+.meme-table tr:last-child td { border-bottom: none; }
+.meme-table tbody tr:hover { background: #261818; }
+.meme-name { font-weight: 700; white-space: nowrap; }
+.meme-desc { color: #aaa5b8; font-size: 13px; line-height: 1.7; }
+.meme-author { color: #ff7777; font-size: 13px; font-weight: 700; white-space: nowrap; }
+.meme-audio { display: block; width: 100%; max-width: 360px; margin-top: 12px; }
+
+
+/* CYTATY LORKA */
+.quote-heading {
+    margin: 42px 0 18px;
+    color: #ff7777;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.quote-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171521;
+    border-radius: 12px;
+    overflow: hidden;
+}
+.quote-table th {
+    background: #351717;
+    color: #ff7777;
+    text-align: left;
+    padding: 18px;
+}
+.quote-table td {
+    padding: 20px 18px;
+    border-bottom: 1px solid #30283e;
+    vertical-align: middle;
+}
+.quote-table tr:last-child td { border-bottom: none; }
+.quote-table tbody tr:hover { background: #261818; }
+.quote-text { color: #f2efff; font-weight: 800; font-size: 16px; }
+.quote-text.quote-mega { font-size: clamp(30px, 5vw, 58px); color: #ff7777; letter-spacing: 1px; line-height: 1.1; }
+.quote-explanation { color: #aaa5b8; font-size: 13px; line-height: 1.7; }
+@media(max-width:700px) {
+    .quote-table th, .quote-table td { padding: 13px 10px; font-size: 12px; }
+    .quote-text.quote-mega { font-size: clamp(25px, 8vw, 42px); }
+    .quote-heading { font-size: 20px; }
+}
+
+/* PLATFORMY */
+.platforms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.platform {
+    background: #171521;
+    border: 1px solid #392020;
+    padding: 30px;
+    border-radius: 12px;
+}
+.platform h3 { margin-bottom: 12px; color: #ff6666; }
+.platform p { color: #aaa5b8; font-size: 14px; line-height: 1.7; }
+
+/* STATUS STREAMU */
+.stream-section { text-align: center; background: #111019; }
+.stream-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto 25px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: #171521;
+    border: 1px solid #392020;
+    color: #aaa5b8;
+    font-size: 14px;
+    font-weight: 700;
+}
+.stream-status-dot { width: 11px; height: 11px; border-radius: 50%; background: #888; flex-shrink: 0; }
+.stream-status.live { color: #ff7777; border-color: #8b2222; }
+.stream-status.live .stream-status-dot { background: #ff3333; box-shadow: 0 0 10px #ff3333; }
+.stream-status.offline .stream-status-dot { background: #888; }
+.stream-player {
+    width: 100%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto 25px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #000;
+    border: 1px solid #392020;
+}
+#twitch-player { width: 100%; height: 100%; }
+.stream-button { margin-bottom: 15px; }
+.stream-note { color: #777181; font-size: 12px; line-height: 1.7; margin-top: 5px; }
+
+/* DISCORD */
+.discord {
+    text-align: center;
+    background: linear-gradient(120deg, #3b1111, #171010);
+    border-top: 1px solid #702020;
+    border-bottom: 1px solid #702020;
+}
+.discord h2 {
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: 900;
+    color: #ff3333;
+    text-shadow: 0 0 25px #ff333355;
+}
+.discord p { color: #d0baba; margin: 20px 0 30px; line-height: 1.8; }
+.discord-btn { background: #e32636; box-shadow: 0 0 20px #e3263633; }
+
+/* AUTOR STRONY */
+.credits {
+    background: #09080d;
+    text-align: center;
+    padding: 70px 20px;
+    border-top: 1px solid #392020;
+}
+.credits h2 { font-size: 27px; font-weight: 900; color: #ff3333; letter-spacing: 3px; margin-bottom: 15px; }
+.creator { color: #ff3333; font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+.credit-arrow { font-size: 65px; color: #ff3333; margin: 10px 0; animation: bounce 1.5s infinite; }
+.credit-image {
+    display: block;
+    width: 220px;
+    height: 220px;
+    object-fit: contain;
+    margin: 0 auto;
+    transition: .3s;
+}
+.credit-image:hover { transform: scale(1.06); }
+.credit-image.switching { animation: imageSwap .55s ease; }
+
+/* CIEMNOZIELONY FILTR WYŁĄCZNIE DLA OBRAZKÓW ANIMACJI STARTOWEJ */
+.terminal-boot-image[src*="achtungton_pixel_laughF1"],
+.terminal-boot-image[src*="achtungton_pixel_laughF2"],
+.terminal-boot-image[src*="achtungton_pixel_error2"],
+.terminal-boot-image[src*="achtungton_pixel_shadow"] {
+    filter:
+        grayscale(1)
         sepia(1)
         saturate(5)
         hue-rotate(75deg)
