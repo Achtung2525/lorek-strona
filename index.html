@@ -1224,7 +1224,7 @@ const terminalCodeDigits = Array.from(terminal.querySelectorAll(".terminal-code-
 const terminalCommandInput = terminal.querySelector(".terminal-command-input");
 const terminalOutput = terminal.querySelector(".terminal-output");
 const terminalLockError = terminal.querySelector(".terminal-lock-error");
-let archivesAwaitingCode = false;
+let archivesAwaitingCode = false;\nlet extractAwaitingCode = false;
 let terminalAccessGrantedThisPage = false;
 const bootImage = terminal.querySelector(".terminal-boot-image");
 const loadingFill = terminal.querySelector(".terminal-loading-fill");
@@ -1800,7 +1800,7 @@ function closeTerminal() {
         activeRecording.pause();
         activeRecording.currentTime = 0;
     }
-    archivesAwaitingCode = false;
+    archivesAwaitingCode = false;\n    extractAwaitingCode = false;
 
     if (scanTimer) {
         clearTimeout(scanTimer);
@@ -1913,6 +1913,41 @@ terminalCommandInput.addEventListener("keydown", function(event) {
 
     terminalCommandInput.value = "";
 
+    if (extractAwaitingCode) {
+        extractAwaitingCode = false;
+
+        if (rawCommand === "2137") {
+            terminalOutput.classList.remove("has-error-mark");
+            terminalOutput.innerHTML =
+                '<div>ARE YOU SURE YOU WANT TO EXTRACT ACHTUNG.EXE INTO YOUR MAIN DRIVE?</div>' +
+                '<div style="display:flex;gap:24px;margin-top:24px;flex-wrap:wrap;">' +
+                '<button type="button" class="extract-choice" data-choice="yes">[ YES ]</button>' +
+                '<button type="button" class="extract-choice" data-choice="no">[ NO ]</button>' +
+                '</div>';
+
+            terminalOutput.querySelectorAll(".extract-choice").forEach(button => {
+                button.style.cssText =
+                    "font:inherit;color:#8dffad;background:#07140b;border:1px solid #287b43;padding:10px 22px;cursor:pointer;";
+                button.addEventListener("click", function() {
+                    if (button.dataset.choice === "yes") {
+                        const download = document.createElement("a");
+                        download.href = "ACHTUNG.EXE%20Setup%201.0.0.exe";
+                        download.download = "ACHTUNG.EXE Setup 1.0.0.exe";
+                        document.body.appendChild(download);
+                        download.click();
+                        download.remove();
+                        terminalOutput.textContent = "EXTRACTION SETUP DOWNLOAD STARTED.";
+                    } else {
+                        terminalOutput.textContent = "EXTRACTION CANCELLED.";
+                    }
+                });
+            });
+        } else {
+            terminalError("INVALID EXTRACTION CODE.");
+        }
+        return;
+    }
+
     if (archivesAwaitingCode) {
         archivesAwaitingCode = false;
         if (rawCommand === "2784") {
@@ -1970,6 +2005,13 @@ terminalCommandInput.addEventListener("keydown", function(event) {
         terminalOutput.textContent =
             "AVAILABLE NUMBERS:\\n\\n" +
             "2137";
+        return;
+    }
+
+    if (command === "extract") {
+        extractAwaitingCode = true;
+        terminalOutput.classList.remove("has-error-mark");
+        terminalOutput.textContent = "ACHTUNG.EXE EXTRACTION AUTHORIZATION\nENTER ACCESS CODE:";
         return;
     }
 
